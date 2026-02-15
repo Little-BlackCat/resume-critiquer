@@ -71,6 +71,25 @@ AI Resume Critiquer เป็นเครื่องมือช่วยวิ
 
 ---
 
+## 📚 แหล่งอ้างอิง
+
+โปรเจกต์นี้ (Project 2) ได้รับการดัดแปลงและพัฒนาต่อยอดจากบทเรียนต่อไปนี้:
+
+- YouTube: "Build a Local LLM App with Ollama (Project 2)"
+    https://youtu.be/XZdY15sHUa8?si=hXYPftWS9umsDrzO
+
+บทเรียนต้นฉบับได้นำเสนอแนวคิดพื้นฐานเกี่ยวกับการเชื่อมต่อกับ OpenAI API ผ่านการใช้ `OPENAI_API_KEY` ใน Python backend
+
+ในการพัฒนาครั้งนี้ ได้มีการปรับแนวทางการเชื่อมต่อโมเดล โดยเปลี่ยนจากการเรียกใช้ OpenAI API มาเป็นการใช้งาน Ollama สำหรับรันโมเดลแบบ local แทน พร้อมทั้งปรับโครงสร้างและต่อยอดเพิ่มเติม ดังนี้:
+
+- เปลี่ยนจากการใช้ `OPENAI_API_KEY` มาเป็นการเชื่อมต่อกับ Ollama (Local LLM)
+- เพิ่มการตั้งค่าผ่าน Environment Variables
+- ปรับปรุงให้รองรับการทำงานร่วมกับ Docker ได้ดีขึ้น
+- แยก logic ออกเป็นคลาส `LLMService` เพื่อให้สามารถนำกลับมาใช้ซ้ำได้
+- เพิ่มความสามารถในการกำหนดค่าพารามิเตอร์การสร้างข้อความ (generation parameters)
+
+---
+
 ## English
 
 AI Resume Critiquer is an AI-powered tool designed to analyze and provide feedback on your resume using Large Language Models (LLM). It offers tailored suggestions based on your target job role, helping you improve your professional profile and increase your chances of getting hired.
@@ -87,7 +106,7 @@ AI Resume Critiquer is an AI-powered tool designed to analyze and provide feedba
 
 ---
 
-### � Getting Started
+### Getting Started
 
 You can run the application in two ways: Native (directly on your machine) or via Docker.
 
@@ -138,5 +157,24 @@ We provide a `Makefile` and `docker-compose.yml` for an easy setup.
 
 ---
 
-## �📝 License
+## 📚 References
+
+This project (Project 2) was adapted and extended from the following tutorial:
+
+- YouTube: "Build a Local LLM App with Ollama (Project 2)"
+  https://youtu.be/XZdY15sHUa8?si=hXYPftWS9umsDrzO
+
+The original tutorial demonstrated the fundamental concept of integrating the OpenAI API into a Python backend using an `OPENAI_API_KEY`.
+
+In this implementation, the model integration approach has been modified by replacing the OpenAI API with Ollama for running a local LLM. The architecture has also been refactored and extended as follows:
+
+- Replaced `OPENAI_API_KEY` usage with a connection to Ollama (Local LLM)
+- Introduced environment-based configuration
+- Improved Docker compatibility
+- Encapsulated logic within a reusable `LLMService` class
+- Added configurable text generation parameters
+
+---
+
+## 📝 License
 This project is for educational and AI demonstration purposes.
